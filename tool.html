@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five-step acid-base practice tool</title>
+<style>
+:root{
+  --bg:#FCF8F1; --stage:#E4EDEA; --ink:#12343B; --soft:#47646A; --line:#C8D5D0; --mid:#2F7C78;
+  --na:#1F4E5A; --cl:#7DB5AE; --hco3:#ECB04C; --alb:#F3E7D0; --ket:#D4714F; --lac:#A43F2B; --rest:#F0CDBB;
+  --serif:"Sitka Heading","Sitka Text",Sitka,Georgia,"Times New Roman",serif; --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:light}
+body{background:var(--bg);color:var(--ink);font:18px/1.5 var(--sans)}
+button,a{font:inherit;color:var(--mid)}
+button{cursor:pointer;background:none;border:2px solid var(--mid);border-radius:2rem;padding:.35rem 1rem;font-weight:600}
+button:hover{background:var(--mid);color:#fff}
+:focus-visible{outline:3px solid var(--ket);outline-offset:2px}
+sub{font-size:.72em;line-height:0}
+header{padding:2rem 2.4rem 1.4rem;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.4rem 3rem;align-items:baseline}
+h1{font:600 2.1rem/1.2 var(--serif)}
+header p{color:var(--soft);flex:1 1 24rem}
+main{display:grid;grid-template-columns:19rem minmax(0,1fr) 27rem;align-items:start}
+form{padding:1.8rem 2.4rem}
+fieldset{border:0} fieldset+fieldset{margin-top:1.4rem}
+legend{font:600 1.2rem var(--serif);padding-bottom:.4rem}
+label{display:grid;grid-template-columns:1fr 5.6rem;align-items:center;gap:.8rem;padding:.22rem 0}
+label small{display:block;font-size:.78rem;color:var(--soft);line-height:1.2}
+input{width:100%;font:600 1.05rem var(--sans);font-variant-numeric:tabular-nums;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:.45rem;padding:.4rem .6rem;text-align:right}
+input:focus{border-color:var(--mid);outline:none} input.bad{border-color:var(--lac);border-width:2.5px}
+.btns{padding:1.2rem 2.4rem 0;display:flex;flex-wrap:wrap;gap:.6rem}
+#out{padding:1.8rem 2.6rem 3rem 1rem}
+#names{font:600 1.75rem/1.3 var(--serif)}
+.scope{background:var(--stage);border-left:.3rem solid var(--ket);border-radius:.5rem;padding:.8rem 1.1rem;margin-top:1rem}
+ol{list-style:none;margin-top:1.3rem}
+ol>li{display:grid;grid-template-columns:2.8rem minmax(0,1fr);border-top:1px solid var(--line);padding:1rem 0 1.1rem}
+ol>li>b{font:600 1.8rem/1.2 var(--serif);font-variant-numeric:lining-nums;color:var(--mid)}
+h2{font-size:1.18rem;line-height:1.5}
+h2 span{font-weight:400}
+.math{font-size:1.15rem;font-variant-numeric:tabular-nums;margin:.15rem 0 .35rem}
+li p+p,li p+ul,li ul+p{margin-top:.45rem}
+li p,li ul{max-width:68ch}
+li ul{list-style:none} li ul li{padding:.15rem 0}
+#draw{position:sticky;top:0;background:var(--stage);min-height:100vh;padding:1.8rem 1.4rem}
+#draw svg{width:100%;height:auto;display:block}
+#draw p{font-size:.9rem;color:var(--soft);margin-top:.6rem}
+footer{border-top:1px solid var(--line);padding:1.4rem 2.4rem 2.4rem;font-size:.9rem;color:var(--soft)}
+footer p{max-width:110ch;margin-bottom:.5rem}
+@media (max-width:1180px){main{grid-template-columns:19rem minmax(0,1fr)}#draw{grid-column:1/-1;position:static;min-height:0}#draw svg{max-width:30rem;margin:auto}}
+@media (max-width:720px){body{font-size:16px}header,form,footer{padding-left:1.2rem;padding-right:1.2rem}.btns{padding:1rem 1.2rem 0}main{display:block}#out{padding:1.2rem}#names{font-size:1.45rem}}
+</style>
+</head>
+<body>
+<header><h1>Five-step acid-base practice tool</h1><p><b>For education, not for patient care.</b> What you type stays in this browser and isn't saved.</p><a href="index.html">Back to the talk</a></header>
+<div class="btns"><button type="button" data-load="first">The first patient</button><button type="button" data-load="met">The sepsis alert</button><button type="button" data-load="board">The boarder</button><button type="button" data-load="">Clear</button></div>
+<main>
+<form autocomplete="off" onsubmit="return false">
+<fieldset><legend>Labs</legend>
+<label><span>pH</span><input id="ph" inputmode="decimal"></label>
+<label><span>PaCO<sub>2</sub><small>mmHg</small></span><input id="pco2" inputmode="decimal"></label>
+<label><span>Sodium</span><input id="na" inputmode="decimal"></label>
+<label><span>Chloride</span><input id="cl" inputmode="decimal"></label>
+<label><span>Bicarbonate</span><input id="hco3" inputmode="decimal"></label>
+<label><span>Albumin<small>g/dL</small></span><input id="alb" inputmode="decimal"></label>
+</fieldset>
+<fieldset><legend>If you have them</legend>
+<label><span>BHB<small>mmol/L</small></span><input id="bhb" inputmode="decimal"></label>
+<label><span>Lactate<small>mmol/L</small></span><input id="lac" inputmode="decimal"></label>
+<label><span>BUN<small>mg/dL</small></span><input id="bun" inputmode="decimal"></label>
+<label><span>Creatinine<small>mg/dL</small></span><input id="cr" inputmode="decimal"></label>
+<label><span>Glucose<small>mg/dL</small></span><input id="glu" inputmode="decimal"></label>
+<label><span>Osmolality<small>measured, mOsm/kg</small></span><input id="osm" inputmode="decimal"></label>
+</fieldset>
+<fieldset><legend>Your lab</legend>
+<label><span>Normal anion gap</span><input id="ng" inputmode="decimal" value="12"></label>
+</fieldset>
+</form>
+<section id="out" aria-live="polite"><div id="names"></div><div id="scope"></div><ol id="steps"></ol></section>
+<section id="draw"></section>
+</main>
+<footer>
+<p>This tool is for patients with a metabolic acidosis. It doesn't work up a respiratory disorder or a metabolic alkalosis on its own. It can't replace the history, and more than one set of disorders can give the same labs.</p>
+<p>HAGMA: high anion gap metabolic acidosis. NAGMA: normal anion gap metabolic acidosis. The cutoffs of -6 and +6 for the delta gap are from Wrenn, Ann Emerg Med 1990. Other sources are listed at the end of the talk.</p>
+</footer>
+
+<script id="logic">
+/* All of the interpretation is in analyze(). Numbers in, plain text out. */
+const r1 = v => String(Math.round(v*10)/10).replace('-','−');
+const signed = v => (Math.round(v*10)/10>0?'+':'')+r1(v);
+const HAG='HAGMA', NAG='NAGMA', MALK='Metabolic alkalosis', RAC='Respiratory acidosis', RALK='Respiratory alkalosis';
+const NAGMA_LIST=['<b>Lost from the gut:</b> diarrhea, intestinal or pancreatic fistula, ureter drained into bowel','<b>Kidney:</b> RTA, early chronic kidney disease, aldosterone deficiency','<b>Drugs:</b> acetazolamide, topiramate, spironolactone, trimethoprim, NSAIDs, ACE inhibitors, ARBs','<b>Chloride given:</b> saline, KCl, parenteral nutrition','<b>Acid anions lost in the urine:</b> recovering DKA, toluene'];
+const CO2='PaCO<sub>2</sub>';
+
+function analyze(v){
+  const has = k => v[k]!==undefined && v[k]!==null;
+  const {na,cl,hco3,ph,pco2,lac,bhb,cr,bun,glu,osm} = v;
+  const ng = has('ng') ? v.ng : 12, alb = has('alb') ? v.alb : 4;
+  const disorders = [], steps = []; let scope = '';
+  const ag = na-cl-hco3, cag = ag+2.5*(4-alb), rise = cag-ng, fall = 24-hco3;
+  const high = rise>=.5, low = hco3<22;
+
+  /* step 1 */
+  const s1 = {n:1,t:'pH',p:[]};
+  if (!has('ph')){ s1.f='not entered'; s1.p.push('You can still do steps 2 to 4 without a gas.'); }
+  else {
+    s1.f = ph<7.35?'acidemia':ph>7.45?'alkalemia':'normal'; s1.m = 'pH '+ph.toFixed(2);
+    if (ph>=7.35&&ph<=7.45) s1.p.push('A normal pH doesn\'t exclude an acid-base disorder. An acidosis and an alkalosis can be present at the same time.');
+    if (has('pco2')){ const calc = .0307*pco2*Math.pow(10,ph-6.1);
+      if (Math.abs(calc-hco3)>4) s1.p.push(`<b>Check the numbers.</b> This pH and ${CO2} give a bicarbonate of about ${Math.round(calc)}, and you entered ${r1(hco3)}. Make sure the gas and the BMP were drawn at the same time.`); }
+  }
+  steps.push(s1);
+
+  /* step 2 */
+  const s2 = {n:2,t:'Bicarbonate',p:[],m:r1(hco3)};
+  if (hco3<22){ s2.f='low'; s2.p.push('A metabolic acidosis, or compensation for a respiratory alkalosis. The anion gap tells you if it\'s a HAGMA, a NAGMA, or both.'); }
+  else if (hco3>26){ s2.f='high'; s2.p.push('A metabolic alkalosis, or compensation for a respiratory acidosis. Check the anion gap anyway.'); }
+  else { s2.f='normal'; s2.p.push('Go to the anion gap. The bicarbonate can be normal when a patient has an acidosis and an alkalosis.'); }
+  steps.push(s2);
+
+  /* step 3 */
+  const s3 = {n:3,t:'Anion gap',f:high?'high':'not high',p:[],l:[],after:[]};
+  let nonGap = false;
+  s3.m = `${r1(na)} − ${r1(cl)} − ${r1(hco3)} = ${has('alb')&&alb!==4?r1(ag):`<b>${r1(ag)}</b>`}`;
+  if (has('alb') && alb!==4) s3.m += `<br>Albumin is ${r1(Math.abs(4-alb))} ${alb<4?'below':'above'} 4, so ${alb<4?'add':'subtract'} ${r1(Math.abs(2.5*(4-alb)))}: <b>${r1(cag)}</b>`;
+  if (!has('alb')) s3.p.push('No albumin was entered, so this assumes 4. If the albumin is low, the real gap is higher.');
+  if (high){
+    disorders.push(HAG);
+    s3.p.push(`That's ${r1(rise)} above the normal gap of ${r1(ng)}.`+(ag-ng<.5?' It looked normal before the albumin correction.':'')+(rise<=3?' This is close to the cutoff, so check the patient\'s earlier anion gap.':'')+(rise<=6&&hco3>26?' A metabolic alkalosis can raise the gap by 4 to 6 without any added acid.':''));
+    s3.l.push('<b>Ketones.</b> '+(has('bhb') ? (bhb>=3 ? `BHB ${r1(bhb)}, which is high enough for ketoacidosis.` : bhb>=.6 ? `BHB ${r1(bhb)}, mildly raised.` : `BHB ${r1(bhb)}, normal.`) : 'Send a BHB, even if the glucose is normal.')
+      + (has('bhb')&&bhb>=3&&has('glu')&&glu<200 ? ` A glucose of ${r1(glu)} doesn't exclude it.` : ''));
+    s3.l.push('<b>Uremia.</b> '+(has('cr')||has('bun') ? [has('bun')?`BUN ${r1(bun)}`:'',has('cr')?`creatinine ${r1(cr)}`:''].filter(Boolean).join(', ').replace(/^c/,'C')+'. ' : 'Check the BUN and creatinine. ')+'It raises the gap when the kidney failure is advanced.');
+    s3.l.push('<b>Lactate.</b> '+(has('lac') ? (lac>2 ? `${r1(lac)}, high. Type A: shock, ischemic bowel or limb, severe hypoxemia, severe anemia, carbon monoxide, seizure. Type B: metformin, albuterol, epinephrine, propofol, cyanide, liver failure, cancer, thiamine deficiency.` : `${r1(lac)}, normal. The standard assay misses D-lactate.`) : 'Send one.')
+      + (has('lac')&&lac>=15 ? ' If the patient takes metformin, call nephrology early.' : ''));
+    const known = [has('bhb')?bhb:0, has('lac')?lac:0].reduce((a,b)=>a+b,0);
+    let tox = '<b>Toxins.</b> Go through MUDPILES/GOLD MARK and the osmolar gap if ketones, uremia, and lactate are negative, or if the history and exam point to a toxin. ';
+    if (has('osm')&&has('glu')&&has('bun')){ const calc = 2*na+glu/18+bun/2.8, og = osm-calc;
+      tox += `Osmolar gap: ${r1(osm)} − ${r1(calc)} = <b>${r1(og)}</b>. `+(og>10 ? 'That\'s high. Methanol, ethylene glycol, and propylene glycol raise it, and so can ketoacidosis, lactic acidosis, and kidney failure.' : 'That\'s normal, which doesn\'t rule out methanol or ethylene glycol.')+' If the patient drank alcohol, subtract ethanol / 3.7.'; }
+    else if (has('osm')) tox += 'Enter the glucose and BUN to get the osmolar gap.';
+    s3.l.push(tox);
+    if (has('lac')||has('bhb')){ const left = rise-known, w = has('lac')&&has('bhb')?'The BHB and lactate explain':has('lac')?'The lactate explains':'The BHB explains';
+      s3.after.push(`${w} about ${r1(Math.min(known,rise))} of the ${r1(rise)} points.`+(left>3 ? ` About ${r1(left)} ${left>=1.5?'are':'is'} left. `+(has('cr')&&cr>=3?'Uremia can explain some of it.':'Look for another acid.') : '')); }
+  } else if (low){
+    if (has('ph')&&has('pco2')&&ph>=7.4&&pco2<40){ scope = `The bicarbonate is low with a normal anion gap, but the ${CO2} is low and the pH isn't. That's a respiratory alkalosis with compensation, not a metabolic acidosis. This tool doesn't work it up.`; }
+    else { nonGap = true; disorders.push(NAG);
+      s3.p.push('No anion gap and a low bicarbonate: go to the NAGMA differential.'); s3.l.push(...NAGMA_LIST);
+      if (!has('ph')||!has('pco2')) s3.after.push('Get a gas. A chronic respiratory alkalosis gives the same BMP.');
+      if (has('bhb')&&bhb>=.6) s3.after.push(`<b>The BHB is ${r1(bhb)}</b>, so ketones are still there. A normal gap doesn't exclude ketoacidosis.`);
+      if (has('lac')&&lac>2) s3.after.push(`<b>The lactate is ${r1(lac)}.</b> A normal gap doesn't exclude a lactic acidosis.`); }
+  } else {
+    scope = 'The anion gap isn\'t high and the bicarbonate isn\'t low, so these labs don\'t show a metabolic acidosis.';
+    if (has('ph')&&has('pco2')&&ph<7.35&&pco2>45) scope += ' This looks like a respiratory acidosis.';
+    else if (hco3>26) scope += ' The high bicarbonate is a metabolic alkalosis or compensation for a respiratory acidosis.';
+    else if (has('pco2')&&pco2<35) scope += ` The ${CO2} is low, so look for a respiratory alkalosis.`;
+    if ((has('lac')&&lac>2)||(has('bhb')&&bhb>=.6)) s3.p.push('The lactate or BHB is raised, so follow it up anyway.');
+  }
+  if (cag<ng-8) s3.p.push('This gap is low. Check the albumin first. Multiple myeloma and lithium can also lower it.');
+  steps.push(s3);
+
+  /* step 4 */
+  const s4 = {n:4,t:'Delta gap',p:[],l:[]};
+  if (!high){ s4.f='skip'; s4.p.push('It\'s only for a high anion gap.'); }
+  else {
+    const d = rise-fall, lacBig = has("lac")&&lac>=rise/2, d6 = .6*rise-fall;
+    s4.m = `Rise in the gap: ${r1(cag)} − ${r1(ng)} = ${r1(rise)}<br>Fall in the bicarbonate: 24 − ${r1(hco3)} = ${r1(fall)}<br>Delta gap: <b>${signed(d)}</b>`;
+    if (d>=6-1e-9){
+      disorders.push(MALK); s4.f='metabolic alkalosis too';
+      s4.p.push(`The patient lost less bicarbonate than the acid used up. Without the acid, the bicarbonate would be about ${r1(hco3+rise)}.`,'Vomiting, gastric suction, loop diuretics, primary aldosteronism, calcium carbonate or other alkali.');
+      if (lacBig) s4.p.push(`A high lactate raises the delta gap by itself. With the 0.6 correction for lactic acidosis it's ${signed(d6)}, `+(d6>=6-1e-9 ? 'which is still over the cutoff.' : 'which is under the cutoff, so use the history and the chloride to decide.'));
+      if (has('pco2')&&pco2>45) s4.p.push('A chronic respiratory acidosis can also give a positive delta gap.');
+    } else if (d<=-6+1e-9){
+      nonGap = true; disorders.push(NAG); s4.f='NAGMA too';
+      s4.p.push('The patient lost more bicarbonate than the acid used up. Go to the NAGMA differential.'); s4.l.push(...NAGMA_LIST);
+      if (has('pco2')&&pco2<35&&has('ph')&&ph>=7.4) s4.p.push('A chronic respiratory alkalosis can also give a negative delta gap.');
+    } else { s4.f='no second metabolic disorder'; s4.p.push('It\'s between −6 and +6.'); }
+  }
+  steps.push(s4);
+
+  /* step 5 */
+  const s5 = {n:5,t:'Respiratory compensation',p:[]}, met = high||nonGap;
+  if (!has('pco2')){ s5.f='not entered'; s5.p.push(met&&hco3<22 ? `Expected ${CO2}: ${r1(hco3)} + ${r1(hco3/2)} + 8 = ${r1(1.5*hco3+8)} ± 2. Enter the measured one to compare.` : `Enter a ${CO2}.`); }
+  else if (!met){ s5.f='not assessed'; s5.p.push('Winters\' formula is for a metabolic acidosis.'); }
+  else {
+    let lo, hi;
+    if (hco3<=26){ const e = 1.5*hco3+8; lo=e-2; hi=e+2;
+      s5.m = `Expected ${CO2}: ${r1(hco3)} + ${r1(hco3/2)} + 8 = <b>${r1(e)} ± 2</b><br>Measured: <b>${r1(pco2)}</b>`;
+      if (hco3>=20){ lo=Math.min(lo,35); hi=Math.max(hi,45); s5.p.push(`The bicarbonate is close to normal, so this tool also accepts a normal ${CO2} of 35 to 45.`); }
+      if (hco3<7){ lo=Math.min(lo,8); hi=Math.max(hi,12); s5.p.push(`The formula is less reliable below a bicarbonate of about 7, because patients can't lower the ${CO2} much below 8 to 12.`); }
+    } else { const e = 40+.7*(hco3-24); lo=e-5; hi=e+5;
+      s5.m = `Expected ${CO2}: 40 + 0.7 × (${r1(hco3)} − 24) = <b>${r1(e)} ± 5</b><br>Measured: <b>${r1(pco2)}</b>`; s5.p.push('The bicarbonate is high, so this uses the formula for a metabolic alkalosis.'); }
+    if (pco2>hi+1e-9){ disorders.push(RAC); s5.f='respiratory acidosis too'; s5.p.push(`The ${CO2} is higher than expected`+(pco2<=45?', even though it looks normal':'')+'. Look for fatigue, sedatives, muscle weakness, and lung disease.'); }
+    else if (pco2<lo-1e-9){ disorders.push(RALK); s5.f='respiratory alkalosis too'; s5.p.push(`The ${CO2} is lower than expected. Look for pain, withdrawal, fever, sepsis, and salicylate.`); }
+    else { s5.f='appropriate'; }
+  }
+  steps.push(s5);
+  return {disorders,scope,steps,ag,cag,ng,alb,high};
+}
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const FIELDS = {na:['Sodium',100,190],cl:['Chloride',50,160],hco3:['Bicarbonate',1,60],alb:['Albumin (g/dL)',.5,7],ph:['pH',6.5,8],pco2:['PaCO2',5,150],
+  lac:['Lactate',0,50],bhb:['BHB',0,30],cr:['Creatinine',.1,40],bun:['BUN',1,300],glu:['Glucose',10,3000],osm:['Osmolality',200,600],ng:['Normal anion gap',3,20]};
+const CASES = {met:{na:138,cl:82,hco3:12,alb:4,ph:7.28,pco2:26,lac:18,bhb:5.5,cr:4.1,bun:62,glu:168,osm:316},
+  board:{na:140,cl:116,hco3:12,alb:4,ph:7.28,pco2:26,lac:1.3,bhb:.4,cr:.8,bun:14,glu:188},
+  first:{na:142,cl:92,hco3:22,alb:2.8,ph:7.47,pco2:28,lac:3,bhb:7.2,cr:1.2,bun:22,glu:84}};
+
+function read(){
+  const v = {}, bad = [];
+  for (const k in FIELDS){
+    const raw = $(k).value.trim().replace(',','.'), n = Number(raw), [name,lo,hi] = FIELDS[k];
+    const wrong = raw!=='' && (!isFinite(n)||n<lo||n>hi);
+    $(k).classList.toggle('bad',wrong);
+    if (wrong) bad.push(`${name}: expected ${lo} to ${hi}`); else if (raw!=='') v[k]=n;
+  }
+  return {v,bad};
+}
+function render(){
+  const {v,bad} = read(), names = $('names'), clear = m => { names.textContent=m; $('scope').innerHTML=''; $('steps').innerHTML=''; draw(null); };
+  if (bad.length) return clear('Check these: '+bad.join('. ')+'.');
+  if (v.na===undefined||v.cl===undefined||v.hco3===undefined) return clear('Enter a sodium, chloride, and bicarbonate, or open one of the three patients.');
+  if (v.na-v.cl-v.hco3<0) return clear('The chloride and bicarbonate add up to more than the sodium. Check for a typing or lab error.');
+  const a = analyze(v);
+  names.textContent = a.disorders.length ? a.disorders.map((d,i)=>i?d.replace(/^[MR](?=[a-z])/,c=>c.toLowerCase()):d).join(' + ') : 'No metabolic acidosis found';
+  $('scope').innerHTML = a.scope ? `<p class="scope">${a.scope}</p>` : '';
+  $('steps').innerHTML = a.steps.map(s => `<li><b>${s.n}</b><div><h2>${s.t}${s.f?`<span>: ${s.f}</span>`:''}</h2>${s.m?`<p class="math">${s.m}</p>`:''}${s.p.map(x=>`<p>${x}</p>`).join('')}${s.l&&s.l.length?`<ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${(s.after||[]).map(x=>`<p>${x}</p>`).join('')}</div></li>`).join('');
+  draw(v,a);
+}
+
+/* Columns: the gap is sodium - chloride - bicarbonate, and the last block takes what's left, so the two sides are always equal. */
+function draw(v,a){
+  const H=620, TOP=64, ng = v&&v.ng ? v.ng : 12, max = Math.max(140, v?v.na:0), K = H/max, BASE = TOP+H, D='#12343B';
+  const T = (x,y,t,size,fill,anchor,w) => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="${anchor||'middle'}" font-weight="${w||400}">${t}</text>`;
+  const pair = (x,title,na,blocks,id) => {
+    const top0 = BASE-na*K;
+    let h = `<g style="font-family:'Sitka Heading',Sitka,Georgia,serif">${T(x+98,28,title,20,D,'middle',600)}</g><clipPath id="${id}"><rect x="${x}" y="${top0}" width="93" height="${na*K}" rx="9"/><rect x="${x+101}" y="${top0}" width="93" height="${na*K}" rx="9"/></clipPath><g clip-path="url(#${id})"><rect data-c="${x}" x="${x}" y="${top0}" width="93" height="${na*K}" fill="var(--na)"/>`;
+    let y = 0, lab = T(x+46.5,BASE-na*K/2,'Sodium',15,'#fff')+T(x+46.5,BASE-na*K/2+22,r1(na),19,'#fff','middle',650), lastOut = 1e9;
+    blocks.filter(b=>b[1]>.01).forEach(([name,val,color,ink]) => {
+      const px = val*K, top = BASE-(y+val)*K, mid = top+px/2;
+      h += `<rect data-c="${x+101}" x="${x+101}" y="${top}" width="93" height="${px}" fill="var(${color})" stroke="#E4EDEA" stroke-width="1.5"/>`;
+      if (px>=46) lab += T(x+147.5,mid-3,name,15,ink)+T(x+147.5,mid+18,r1(val),19,ink,'middle',650);
+      else { const ly = Math.min(mid+5,lastOut-19); lastOut = ly; lab += T(x+200,ly,`${name} <tspan font-weight="650">${r1(val)}</tspan>`,14.5,D,'start'); }
+      y += val;
+    });
+    return h+'</g>'+lab;
+  };
+  let svg = pair(v?345:10,'Normal',140,[['Chloride',116-ng,'--cl',D],['Bicarbonate',24,'--hco3',D],['Gap',ng,'--alb',D]],'n');
+  if (v){
+    const gap = v.na-v.cl-v.hco3, b = [['Chloride',v.cl,'--cl',D],['Bicarbonate',v.hco3,'--hco3',D]];
+    if (!a.high) b.push(['Gap',gap,'--alb',D]);
+    else { let left = gap; const take = n => { const t = Math.min(left,Math.max(0,n)); left -= t; return t; };
+      b.push(['Normal gap',take(ng+2.5*(a.alb-4)),'--alb',D],['Ketones',take(v.bhb||0),'--ket','#fff'],['Lactate',take(v.lac||0),'--lac','#fff'],[v.lac||v.bhb?'Other anions':'Not explained',left,'--rest',D]); }
+    svg = pair(6,'This patient',v.na,b,'p')+svg;
+  }
+  $('draw').innerHTML = `<svg viewBox="0 0 ${v?600:330} ${BASE+12}" role="img" aria-label="Columns of positive and negative charge" style="font-family:'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif">${svg}</svg>`+(v?'<p>Positive charge is on the left of each pair and negative charge is on the right.</p>':'');
+}
+
+Object.keys(FIELDS).forEach(k => $(k).addEventListener('input',render));
+document.querySelectorAll('[data-load]').forEach(b => b.onclick = () => {
+  const c = CASES[b.dataset.load]||{};
+  Object.keys(FIELDS).forEach(k => { if (k!=='ng') $(k).value = c[k]===undefined?'':(k==='alb'?c[k].toFixed(1):c[k]); });
+  render();
+});
+render();
+</script>
+</body>
+</html>
