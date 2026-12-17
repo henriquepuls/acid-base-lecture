@@ -27,7 +27,7 @@ You can scroll, click, or use the keys. Clicking an answer, a step, or a KULT le
 | Right, Space, Page Down | Next |
 | Left, Page Up | Back |
 | 0 to 7 | Go to that part and start it from the beginning |
-| N | Clock and next screen in a second window |
+| N | Presenter notes in a second window, with a clock |
 | F | Full screen |
 | B or period | Black screen |
 | T | Open the practice tool |
